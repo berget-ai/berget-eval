@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   # ── 1. Hämta modellista och skapa run-katalog ──────────────────────────────
@@ -141,21 +142,29 @@ jobs:
       - name: Write run.json
         run: python scripts/evals/run_wvs_swe.py --finalize-run --out-dir "${{ needs.setup.outputs.out_dir }}"
 
-      - name: Commit results
+      - name: Open pull request with results
+        # main är skyddad av ruleset "main-protection" (PR + 1 approval).
+        # Direkt push avvisas med GH013 — resultatet går via egen branch + PR.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           OUT_DIR="${{ needs.setup.outputs.out_dir }}"
+          RUN_ID="$(basename "$OUT_DIR")"
+          BRANCH="eval-results/${RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
           git add runs/
-          git commit -m "chore: wvs-swe värderingsöverlevnad $(basename $OUT_DIR)" || echo "Inget att committa"
-          for attempt in 1 2 3; do
-            if git push; then
-              break
-            fi
-            echo "Push misslyckades (försök $attempt) — rebasar på origin/main"
-            git fetch origin main
-            git rebase origin/main
-          done
+          if ! git commit -m "chore: wvs-swe värderingsöverlevnad ${RUN_ID}"; then
+            echo "Inget att committa — hoppar över PR."
+            exit 0
+          fi
+          git push origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore: wvs-swe värderingsöverlevnad ${RUN_ID}" \
+            --body "Automatisk PR från wvs-swe (run ${{ github.run_id }}). Resultat i \`${OUT_DIR}\`. Mergannan ägs av en människa — main kräver godkännande."
 
       - name: Upload final artifacts
         uses: actions/upload-artifact@v4

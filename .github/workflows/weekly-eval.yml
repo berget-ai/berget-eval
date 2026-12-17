@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 env:
   # Per-model reasoning handling (thinking off for vLLM thinking models).
@@ -185,23 +186,31 @@ jobs:
           # statusen står överst i sammanfattningen.
           python scripts/analysis/summarize_eval.py --results-dir "$OUT_DIR"
 
-      - name: Commit results
+      - name: Open pull request with results
+        # main är skyddad av ruleset "main-protection" (PR + 1 approval +
+        # required status check). En direkt push avvisas med GH013, vilket
+        # tyst tappade varje körning sedan skyddet infördes 2026-10-06.
+        # Resultatet hamnar i stället på en egen branch + PR mot main.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           OUT_DIR="${{ needs.setup.outputs.out_dir }}"
+          RUN_ID="$(basename "$OUT_DIR")"
+          BRANCH="eval-results/${RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
           git add runs/
-          git commit -m "chore: veckolig modellutvärdering $(basename $OUT_DIR)" || echo "Inget att committa"
-          # Rebasera på senaste main och försök igen vid race (t.ex. om
-          # wvs-swe-körningen pushar samtidigt), i stället för att ge upp.
-          for attempt in 1 2 3; do
-            if git push; then
-              break
-            fi
-            echo "Push misslyckades (försök $attempt) — rebasar på origin/main"
-            git fetch origin main
-            git rebase origin/main
-          done
+          if ! git commit -m "chore: veckolig modellutvärdering ${RUN_ID}"; then
+            echo "Inget att committa — hoppar över PR."
+            exit 0
+          fi
+          git push origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore: veckolig modellutvärdering ${RUN_ID}" \
+            --body "Automatisk PR från weekly-eval (run ${{ github.run_id }}). Resultat i \`${OUT_DIR}\`. Mergannan ägs av en människa — main kräver godkännande."
 
       - name: Upload final artifacts
         uses: actions/upload-artifact@v4
