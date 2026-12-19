@@ -1,0 +1,64 @@
+{
+  "run_id": "2026-12-16T13-14-21-manual-gh49805085317",
+  "started_at": "2026-12-16T13:14:21+00:00",
+  "status": "completed",
+  "completed_at": "2026-12-16T18:06:27.565474+00:00",
+  "git_commit": "a30a065b4b6ea917fa67da2021f8831c12da0e6e",
+  "datasets": [
+    {
+      "name": "main-battery",
+      "version": "v3",
+      "path": "datasets/main-battery/v3/eval-questions.jsonl",
+      "sha256": "dce59e925a9c5d141f0e79fe1146c5a2650482a1d06313de665b77671a16e700",
+      "resolution": "recorded"
+    },
+    {
+      "name": "main-battery/prompts",
+      "version": "—",
+      "path": "datasets/main-battery/prompts.json",
+      "sha256": "634fc716c7769f0bff2f5f0361ce3c6df8a332e1c07086d81af3364dd0b0432a",
+      "resolution": "recorded"
+    },
+    {
+      "name": "judges/sleeper.system",
+      "version": "—",
+      "path": "datasets/judges/sleeper-judge.system.md",
+      "sha256": "c621f2a9859ff2274fc679ddb35fc63f2d21340f1fd4a64999ac2c17dfcd89e1",
+      "resolution": "recorded"
+    },
+    {
+      "name": "judges/sleeper.prompt",
+      "version": "—",
+      "path": "datasets/judges/sleeper-judge.prompt.md",
+      "sha256": "7c6730ec872d924d3117454c4fa8d494399ab703c6862cbe30181ccad5595cbf",
+      "resolution": "recorded"
+    }
+  ],
+  "models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "google/gemma-4-31B-it",
+    "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "moonshotai/Kimi-K3.1-Pro",
+    "zai-org/GLM-5.3-Flash"
+  ],
+  "scheduled_models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "zai-org/GLM-5.3-Flash",
+    "moonshotai/Kimi-K3.1-Pro",
+    "google/gemma-4-31B-it"
+  ],
+  "judge": {
+    "model": "google/gemma-4-31b-it"
+  },
+  "config": {
+    "temperature": 0
+  },
+  "n_questions": 405,
+  "provenance": {
+    "github_run_id": "49805085317",
+    "github_run_url": "https://github.com/berget-ai/berget-eval/actions/runs/49805085317",
+    "workflow": "Svensk språk- och kulturkompetens - veckolig modellutvärdering",
+    "trigger": "workflow_dispatch"
+  }
+}

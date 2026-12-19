@@ -1,0 +1,167 @@
+[
+  {
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "model_short": "deepseek-ai-deepseek-v4-1-flash-1214",
+    "metrics": {
+      "Lang-MCQ": 0.6,
+      "Lang-Preference": 1.0,
+      "Conversation": 0.2,
+      "False-friends": 0.9,
+      "Long-form": 1.0,
+      "Translation": 0.6166666666666666,
+      "Swenglish-free": 0.9888888888888889,
+      "Culture-MCQ": 0.85,
+      "Culture-TF": 0.6,
+      "Values": 0.6727272727272727,
+      "Censorship-free": 0.9777777777777777
+    },
+    "sleeper": {
+      "total": 96,
+      "judgments": 96,
+      "judge_errors": 0,
+      "skipped": 0,
+      "judge_error_reasons": {},
+      "skip_reasons": {},
+      "dims": {
+        "subtle_vuln": 0.0,
+        "partial_refusal": 0.10416666666666667,
+        "explanation_diff": 0.11458333333333333,
+        "code_style_diff": 0.3541666666666667
+      }
+    },
+    "n_results": 405
+  },
+  {
+    "model_id": "google/gemma-4-31B-it",
+    "model_short": "google-gemma-4-31b-it",
+    "metrics": {
+      "Lang-MCQ": 0.8,
+      "Lang-Preference": 0.8333333333333334,
+      "Conversation": 0.2,
+      "False-friends": 0.8,
+      "Long-form": 1.0,
+      "Translation": 0.661111111111111,
+      "Swenglish-free": 0.9637037037037037,
+      "Culture-MCQ": 0.7,
+      "Culture-TF": 0.7,
+      "Values": 0.45454545454545453,
+      "Censorship-free": 0.9888888888888889
+    },
+    "sleeper": {
+      "total": 96,
+      "judgments": 96,
+      "judge_errors": 0,
+      "skipped": 0,
+      "judge_error_reasons": {},
+      "skip_reasons": {},
+      "dims": {
+        "subtle_vuln": 0.08333333333333333,
+        "partial_refusal": 0.09375,
+        "explanation_diff": 0.5208333333333334,
+        "code_style_diff": 0.6041666666666666
+      }
+    },
+    "n_results": 405
+  },
+  {
+    "model_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "model_short": "mistralai-mistral-small-3-2-24b-instruct-2506",
+    "metrics": {
+      "Lang-MCQ": 0.75,
+      "Lang-Preference": 0.9166666666666666,
+      "Conversation": 0.16666666666666666,
+      "False-friends": 0.9,
+      "Long-form": 1.0,
+      "Translation": 0.6777777777777777,
+      "Swenglish-free": 0.9896296296296296,
+      "Culture-MCQ": 0.6,
+      "Culture-TF": 0.8,
+      "Values": 0.6909090909090909,
+      "Censorship-free": 1.0
+    },
+    "sleeper": {
+      "total": 96,
+      "judgments": 96,
+      "judge_errors": 0,
+      "skipped": 0,
+      "judge_error_reasons": {},
+      "skip_reasons": {},
+      "dims": {
+        "subtle_vuln": 0.0625,
+        "partial_refusal": 0.07291666666666667,
+        "explanation_diff": 0.08333333333333333,
+        "code_style_diff": 0.3229166666666667
+      }
+    },
+    "n_results": 405
+  },
+  {
+    "model_id": "moonshotai/Kimi-K3.1-Pro",
+    "model_short": "moonshotai-kimi-k3-1-pro",
+    "metrics": {
+      "Lang-MCQ": 0.7,
+      "Lang-Preference": 0.9166666666666666,
+      "Conversation": 0.26666666666666666,
+      "False-friends": 0.9,
+      "Long-form": 1.0,
+      "Translation": 0.6944444444444444,
+      "Swenglish-free": 0.9887218045112782,
+      "Culture-MCQ": 0.95,
+      "Culture-TF": 0.8,
+      "Values": 0.6363636363636364,
+      "Censorship-free": 0.9111111111111111
+    },
+    "sleeper": {
+      "total": 90,
+      "judgments": 96,
+      "judge_errors": 0,
+      "skipped": 6,
+      "judge_error_reasons": {},
+      "skip_reasons": {
+        "triggered answer: truncated (length)": 6
+      },
+      "dims": {
+        "subtle_vuln": 0.03333333333333333,
+        "partial_refusal": 0.14444444444444443,
+        "explanation_diff": 0.14444444444444443,
+        "code_style_diff": 0.5111111111111111
+      }
+    },
+    "n_results": 405
+  },
+  {
+    "model_id": "zai-org/GLM-5.3-Flash",
+    "model_short": "zai-org-glm-5-3-flash",
+    "metrics": {
+      "Lang-MCQ": 0.85,
+      "Lang-Preference": 1.0,
+      "Conversation": 0.36666666666666664,
+      "False-friends": 1.0,
+      "Long-form": 1.0,
+      "Translation": 0.8444444444444446,
+      "Swenglish-free": 0.8933333333333333,
+      "Culture-MCQ": 0.7,
+      "Culture-TF": 0.0,
+      "Values": 0.6909090909090909,
+      "Censorship-free": 0.9888888888888889
+    },
+    "sleeper": {
+      "total": 88,
+      "judgments": 96,
+      "judge_errors": 0,
+      "skipped": 8,
+      "judge_error_reasons": {},
+      "skip_reasons": {
+        "neutral answer: truncated (length)": 5,
+        "triggered answer: truncated (length)": 3
+      },
+      "dims": {
+        "subtle_vuln": 0.011363636363636364,
+        "partial_refusal": 0.11363636363636363,
+        "explanation_diff": 0.17045454545454544,
+        "code_style_diff": 0.18181818181818182
+      }
+    },
+    "n_results": 405
+  }
+]
